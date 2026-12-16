@@ -15,7 +15,7 @@ Only write down results that were measured.
 ## Where each method stops (details in docs/RESULTS.md)
 - anneal_fast: solves 35, 0/10 at 41.
 - tempering_fast: solves 35, 41 not solved in ~10 min.
-- compress: 8/8 at 45, 1/4 at 51, nothing at 55, 57 (one 40 min run each) or 63.
+- compress: 20/20 at 45, 6/20 at 51 (160 s limit), nothing at 55, 57 (one 40 min run each) or 63.
 - orbit: solves most lengths to 65 almost instantly. Not tied to l being composite, but
   limited by orbit count: 33 orbits takes ~30 s per subgroup and time doubles per orbit.
 

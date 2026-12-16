@@ -41,6 +41,8 @@ def parse():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--save", default="models/qnet.pt")
     p.add_argument("--resume", default=None)
+    p.add_argument("--no-save-pairs", action="store_true",
+                   help="do not add pairs found while training to solutions/ (use for long runs)")
     p.add_argument("--time-limit", type=float, default=None, help="seconds")
     return p.parse_args()
 
@@ -81,7 +83,8 @@ def main():
             ep_steps += 1
             if done:
                 solved = True
-                solutions.save(*env.state.seqs) if rank == 0 else None
+                if rank == 0 and not args.no_save_pairs:
+                    solutions.save(*env.state.seqs)
                 break
             if truncated:
                 break

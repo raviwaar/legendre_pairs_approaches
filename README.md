@@ -18,13 +18,14 @@ for which lengths are open in the literature.
 
 | Method | What it does | How far it got here |
 | --- | --- | --- |
-| `anneal` | compiled simulated annealing | ℓ = 35; 0 of 10 runs at 41 |
-| `tempering` | parallel tempering | ℓ = 35; 41 not solved in ~10 min |
-| `compress` | solve a shorter compressed pair, then lift it (composite ℓ) | 8 of 8 at ℓ = 45, 1 of 4 at 51, none at 55, 57, 63 |
+| `anneal` | compiled simulated annealing | 20 of 20 at ℓ = 35, mean 12 s; 0 of 10 at 41 |
+| `tempering` | parallel tempering | 20 of 20 at ℓ = 35, mean 13 s; 41 not solved in ~10 min |
+| `compress` | solve a shorter compressed pair, then lift it (composite ℓ) | 20 of 20 at ℓ = 35, mean 0.7 s; 20 of 20 at 45, 6 of 20 at 51 (160 s limit), none at 55, 57, 63 |
 | `orbit` | exhaust the pairs fixed by a multiplier subgroup | most lengths to 65, then 91, 93, 121, 123, 143 |
-| learned (DQN, cross-entropy) | network proposes moves or writes the sequences | ℓ = 35 with annealing to polish |
+| learned (DQN, cross-entropy) | network proposes moves or writes the sequences | no gain over controls without learning, tested at ℓ = 19 to 35 |
 
-**The learned methods do not yet beat the compiled searches on wall-clock time**, and
+**The learned methods do not help yet**: with 20 seeds per test, none beat a matching control
+that does not learn, and pure constructive RL did worse than its control at ℓ = 19. Also,
 the longest pairs come from orbit search, which is classical. Pairs at many prime lengths
 are the known Legendre-symbol construction. Full numbers: [docs/RESULTS.md](docs/RESULTS.md).
 
@@ -84,6 +85,8 @@ rl/search.py    MPI search (--method anneal | tempering | compress | orbit):
                 every rank searches, rank 0 verifies and saves
 rl/solutions.py verified, de-duplicated store: solutions/ell_<ℓ>.txt
 scripts/benchmark.py   time-to-solution: annealing vs network-guided annealing
+scripts/benchmark_search.py   success rate and time for the compiled searches
+scripts/benchmark_learned.py   learned methods against no-learning controls
 tests/          maths against known constructions, incremental updates against
                 recomputation, compression, tempering, orbit search against brute
                 force, every saved pair, equivariance, masking, learning

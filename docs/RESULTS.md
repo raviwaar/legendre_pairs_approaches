@@ -2,7 +2,68 @@
 
 Everything here was measured; sample sizes are small, so read success rates as rough.
 
-## Annealing and learned methods (December 2026, 2-core CPU)
+## Compiled searches compared (16 December 2026)
+
+Seeds 101–120, one process per run, four runs at a time on a 4-core ARM VM, about 60 s
+allowed per run. Every run solved. This is the fair comparison between methods; the
+annealing and tempering times further down came from other machines.
+
+| ℓ | Method | Solved | Range | Median | Mean |
+| --- | --- | --- | --- | --- | --- |
+| 31 | annealing | 20 / 20 | 0.1–4.4 s | 0.8 s | 0.9 s |
+| 31 | tempering | 20 / 20 | 0.02–4.4 s | 0.8 s | 1.2 s |
+| 35 | annealing | 20 / 20 | 0.02–31 s | 10.4 s | 11.8 s |
+| 35 | tempering | 20 / 20 | 0.8–46 s | 6.6 s | 12.7 s |
+| 35 | compression (m = 7) | 20 / 20 | 0.01–2.5 s | 0.4 s | 0.7 s |
+
+Compression is about 18 times faster than annealing at ℓ = 35 by mean time. Annealing and
+tempering are too close to separate with 20 runs. ℓ = 31 is prime, so it has no compression.
+Reproduce with `scripts/benchmark_search.py`.
+
+## Does the learning help? (16 December 2026)
+
+Not so far. Same machine and seeds (101–120) as above, 60 s limit. Each learned method is
+paired with a control that does the same work without learning. "Per solve" counts the time
+and work of failed runs too.
+
+**Network-guided annealing.** Both rows use the Python annealer, so only the proposals differ.
+One network was tested, trained for 25 minutes and reaching stage ℓ = 17.
+
+| ℓ | Proposals | Solved | Time per solve | Moves per solve |
+| --- | --- | --- | --- | --- |
+| 19 | random | 20 / 20 | 0.1 s | 8,600 |
+| 19 | network | 20 / 20 | 0.3 s | 8,300 |
+| 21 | random | 20 / 20 | 0.4 s | 27,000 |
+| 21 | network | 20 / 20 | 0.6 s | 16,000 |
+| 25 | random | 20 / 20 | 4.7 s | 313,000 |
+| 25 | network | 19 / 20 | 15.9 s | 518,000 |
+
+The network is slower at 19 and 25 (rank test p < 0.01) and not separable at 21 (p = 0.2). It
+shows no reliable saving in moves at any length (p > 0.25). The halving of moves at ℓ = 19
+reported below did not hold up with 20 seeds.
+
+**Constructive RL.** The control sets the learning rate to 0, so the policy stays at its random
+starting point.
+
+| ℓ | Version | Policy | Solved | Time per solve |
+| --- | --- | --- | --- | --- |
+| 19 | pure | learning | 12 / 20 | 43 s |
+| 19 | pure | frozen | 20 / 20 | 6.9 s |
+| 31 | hybrid | learning | 20 / 20 | 15 s |
+| 31 | hybrid | frozen | 19 / 20 | 21 s |
+| 35 | hybrid | learning | 5 / 20 | 221 s |
+| 35 | hybrid | frozen | 7 / 20 | 147 s |
+
+Pure learning does worse than no learning at ℓ = 19 (p = 0.003 on success rate). Its 12
+successes all came within 4 s and the other 8 runs never solved, which suggests the policy
+settles on one region too early. This was not tested directly. The hybrid shows no detectable
+effect of learning at 31 or 35 (p > 0.4), so polishing does the work, and the compiled annealer
+alone is far faster (0.9 s and 12 s). Reproduce with `scripts/benchmark_learned.py`.
+
+## Earlier measurements: annealing and learned methods (December 2026, 2-core CPU)
+
+Smaller samples on a different machine. Where they disagree with the sections above, trust
+those.
 
 **Compiled annealing** (`lp/fast.py`, ~3–4 million moves per second per core),
 time to one pair:
@@ -44,7 +105,8 @@ compare them directly with the table above, which came from a different machine.
 
 Keeps 16 copies at fixed temperatures from hot to cold and lets neighbours trade
 places, so a stuck copy can warm up and leave its basin. Earlier measurements: ℓ = 35
-in 5–47 s; ℓ = 41 not solved in about 10 minutes. Not re-benchmarked since.
+in 5–47 s; ℓ = 41 not solved in about 10 minutes. ℓ = 35 was re-benchmarked on 16 December
+(see the comparison at the top); ℓ = 41 was not.
 
 ### Compression (`lp/compress.py`)
 
@@ -65,14 +127,18 @@ Two changes were made after measuring:
 | ℓ | m | Solved | Time |
 | --- | --- | --- | --- |
 | 21, 27, 33, 39 | ℓ/3 | 3 / 3 each | under 2 s |
-| 45 | 15 | 8 / 8 | 7–40 s, median 19 s |
-| 51 | 17 | 1 / 4 | 5.8 s; the others stopped at 160 s with best defect 32 |
+| 45 | 15 | 20 / 20 | 1–56 s, median 12 s |
+| 51 | 17 | 6 / 20 | 12–153 s; the other 14 stopped at 160 s with best defect 32 |
 | 55 | 11 | 0 / 4 | 3 runs of 165 s and one of 40 min (x86 cloud core); best defect 64 |
 | 57 | 19 | 0 / 4 | 3 runs of 165 s and one of 40 min (x86 cloud core); best defect 32 |
 | 63 | 21 | 0 / 2 | 165 s each; best defect 96 |
 
-The old defaults also solved ℓ = 51 in 1 of 4 runs of up to 150 s, so the change is
-not shown to help there. **Compression stalls after ℓ = 51 in this repo.**
+The rows for 45 and 51 are from 16 December 2026: seeds 101–120, one process per run, four
+runs at a time on a 4-core ARM VM (`scripts/benchmark_search.py`). Search time per solve,
+counting failed runs, was 17 s at ℓ = 45 and 481 s at ℓ = 51, about 28 times more. Earlier,
+smaller batches with the same defaults gave 8 / 8 at 45 and 1 / 4 at 51.
+
+The old defaults solved ℓ = 51 in 1 of 4 runs of up to 150 s, too few to compare. **Compression stalls after ℓ = 51 in this repo.**
 
 ### Orbit search (`lp/orbit.py`)
 
