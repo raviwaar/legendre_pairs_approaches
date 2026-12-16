@@ -1,0 +1,7 @@
+numpy>=1.26
+numba>=0.59     # compiled searches (about 100x faster than pure Python)
+torch>=2.2      # only for the learned methods
+pytest>=8       # tests
+ruff>=0.6       # lint
+# Multi-process runs also need MPI:  pip install mpi4py  plus an MPI install
+# (macOS: brew install open-mpi, or: pip install openmpi)

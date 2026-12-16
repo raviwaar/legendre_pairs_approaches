@@ -1,0 +1,28 @@
+[project]
+name = "rl-lp"
+version = "0.1.0"
+description = "Searching for Legendre pairs with reinforcement learning and compiled local search"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "numba>=0.59", "torch>=2.2"]
+
+[project.optional-dependencies]
+mpi = ["mpi4py>=3.1"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["lp", "rl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E741"]        # `l` is the standard name for the sequence length here
