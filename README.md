@@ -1,4 +1,4 @@
-# rl_lp: searching for Legendre pairs with reinforcement learning
+# Legendre pairs: classical and reinforcement learning approaches
 
 A **Legendre pair** of odd length ℓ is two ±1 sequences A, B with
 
@@ -33,6 +33,8 @@ are the known Legendre-symbol construction. Full numbers: [docs/RESULTS.md](docs
 Needs Python 3.10 or later.
 
 ```bash
+git clone https://github.com/raviwaar/legendre_pairs_approaches.git
+cd legendre_pairs_approaches
 pip install -r requirements.txt
 python -m pytest -q
 
@@ -122,3 +124,7 @@ cross-entropy method on the best samples (the approach of Wagner, 2021).
 ## Next steps
 
 See [NEXT_STEPS.md](NEXT_STEPS.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
