@@ -10,7 +10,7 @@ Only write down results that were measured.
 - `lp/orbit.py`: complete search of pairs fixed by a multiplier subgroup.
 - `rl/`: DQN (factored Q, curriculum, MPI), guided search, CEM constructive RL on 0/1 strings.
 - `rl/search.py --method anneal | tempering | compress | orbit`. Searches no longer need torch.
-- `solutions/`: verified pairs for every odd l from 7 to 65, plus 91, 93, 121, 123, 143.
+- `solutions/`: verified pairs for every odd l from 7 to 67, plus 71, 73, 91, 93, 121, 123, 143.
 
 ## Where each method stops (details in docs/RESULTS.md)
 - anneal_fast: solves 35, 0/10 at 41.
@@ -23,12 +23,23 @@ Only write down results that were measured.
 1. RL angle: learn which compressed pairs lift. Use l = 45 for data, since about 1 in 200
    two-million-step lifts succeeds there (7 of 1,577), then test the ranking at 51, 55 and 57.
    Compare against random order at equal lift time.
-2. Smallest lengths still without a saved pair: 67, 69, 71, 73, 75, 77. The primes 67, 71, 73 are
-   instant (`--method orbit` or `lp.core.legendre_sequence`). 69, 75 and 77 are the real targets.
+2. Add the classical construction for 2l + 1 a prime power. It was checked numerically for 69, 75,
+   81, 95, 99, 105, 111, 119, 125, 135 and 141 but is not in the repo. After that the search
+   targets with known answers are 77, 85, 87, 117, 129, 133 and 147.
 3. Orbit search beyond ~33 orbits: split the high half across MPI ranks (it is one
    independent loop), and combine it with compression to cut the candidate list.
 4. Let A and B be fixed by H only up to a shift, or by different subgroups.
 5. Compression at 51: more seeds, and m = 3 as well as 17, before tuning further.
+
+## What is known (literature check, 16 Dec 2026)
+- Pairs exist for every odd l up to 75, and for l prime, 2l + 1 a prime power, l + 1 a power of 2,
+  or l a product of twin primes.
+- 91, 93, 123: first found by Balonin and Djokovic, arXiv:2010.02829 (2020).
+- 77: Turner, Kotsireas, Bulutoglu, Geyer, arXiv:2101.10918.
+- 117, 129, 133, 147: Kotsireas and Koutschan, arXiv:2101.03116.
+- 85, 87: Kotsireas et al., arXiv:2111.02105. That paper lists the open lengths below 200 as
+  115, 145, 159, 161, 169, 175, 177, 185, 187, 195. No later pair was found in this check,
+  but it was a web search, not an exhaustive review: confirm before claiming anything new.
 
 ## Longer-term ideas
 

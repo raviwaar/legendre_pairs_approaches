@@ -12,8 +12,9 @@ repo searches inside that normalised space.
 
 ## Results at a glance
 
-Verified pairs are saved for **every odd ℓ from 7 to 65, plus 91, 93, 121, 123 and 143**
-(`solutions/`). No claim is made that any of these lengths is new.
+Verified pairs are saved for **every odd ℓ from 7 to 67, plus 71, 73, 91, 93, 121, 123 and 143**
+(`solutions/`). All of these lengths were already known; see [NEXT_STEPS.md](NEXT_STEPS.md)
+for which lengths are open in the literature.
 
 | Method | What it does | How far it got here |
 | --- | --- | --- |

@@ -93,13 +93,15 @@ literature, not a new idea, and it is not RL.
 | 55 | 2 | 33 | 36 s |
 | 93 | 3 | 33 | 38 s |
 
-At the primes 23, 29, 37, 41, 43, 47, 53, 59 and 61 it lands on 3 orbits, which is the classical
+At the primes 23, 29, 37, 41, 43, 47, 53, 59, 61, 67, 71 and 73 it lands on 3 orbits, which is the classical
 Legendre-symbol construction. Those files are known constructions, not search results.
 
 No pair was found at 69, 75, 77, 81, 85, 87, 95, 99, 105, 111, 115, 117, 119, 125, 129, 133, 135,
 141, 145 or 147, using every subgroup with up to 28 orbits (and some with up to 34).
 That only rules out pairs where both sequences are fixed by those subgroups. It does
-**not** mean no pair exists.
+**not** mean no pair exists: pairs are known for all of them except 115 and 145, and eleven
+(69, 75, 81, 95, 99, 105, 111, 119, 125, 135, 141) follow from a classical construction
+because 2ℓ + 1 is prime.
 
-Saved, verified pairs now cover every odd ℓ from 7 to 65, plus 91, 93, 121, 123 and 143.
-No claim is made that any of these lengths is new.
+Saved, verified pairs now cover every odd ℓ from 7 to 67, plus 71, 73, 91, 93, 121, 123 and 143.
+All of these lengths were already known.
