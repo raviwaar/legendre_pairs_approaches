@@ -42,6 +42,31 @@ The network is slower at 19 and 25 (rank test p < 0.01) and not separable at 21 
 shows no reliable saving in moves at any length (p > 0.25). The halving of moves at ℓ = 19
 reported below did not hold up with 20 seeds.
 
+**Does longer training fix it?** One more network was trained for 4 hours (seed 1, 123,000
+updates against 29,000). All three rows per length were then run on the same Mac with seeds
+101–120, and every run solved.
+
+| ℓ | Proposals | Mean moves | Moves against random (95% interval) | Mean time |
+| --- | --- | --- | --- | --- |
+| 19 | random | 8,600 | | 0.10 s |
+| 19 | 25-minute network | 8,300 | 0.96 (0.66–1.44) | 0.18 s |
+| 19 | 4-hour network | 9,700 | 1.12 (0.72–1.76) | 0.21 s |
+| 21 | random | 27,200 | | 0.30 s |
+| 21 | 25-minute network | 16,200 | 0.60 (0.34–1.08) | 0.36 s |
+| 21 | 4-hour network | 17,900 | 0.66 (0.40–1.15) | 0.41 s |
+| 25 | random | 313,000 | | 3.6 s |
+| 25 | 25-minute network | 511,000 | 1.63 (0.80–3.01) | 11.6 s |
+| 25 | 4-hour network | 255,000 | 0.82 (0.42–1.45) | 6.0 s |
+
+The test set before the run was clearly fewer moves than random at both 21 and 25. It was not
+met: every interval includes 1. The averages at 21 and 25 do lean the network's way, so a modest
+saving is possible but not shown. A guided move costs about twice as much time as a random one,
+so the network would need to more than halve the moves to win on time.
+
+Training stopped improving rather than running out of time. It reached ℓ = 17 early, needed 60%
+success there to move on, peaked at 38% and averaged 20% after the first hour. This is one
+training seed, so it does not rule out other settings.
+
 **Constructive RL.** The control sets the learning rate to 0, so the policy stays at its random
 starting point.
 

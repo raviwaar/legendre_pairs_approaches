@@ -46,8 +46,10 @@ Only write down results that were measured.
 1. **Use every core.** The inner loop is now compiled; run `mpiexec -n <cores>
    python -m rl.search` so each core anneals independently. Annealing at ℓ = 41
    stalls at defect 32; parallel tempering (now added) has not solved it either.
-2. **Train longer and wider.** Hours of curriculum training with MPI data
-   parallelism, so the network actually reaches ℓ = 25–41 before it is used there.
+2. **Find out why training stalls at ℓ = 17.** Four hours did not get past it (peak 38%
+   success, 60% needed), so more time alone is not the answer. Check the 150-step episode
+   limit, the learning rate and the reward before another long run, and save the best
+   network as well as the last.
 3. **Cheaper guidance.** Use the network only to rank candidate moves every few
    hundred steps, or distil it into a tiny linear scorer, so guidance stops
    costing more than it saves.
